@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yerba Mate Soberanía</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #2a6d47;
+            --brand-secondary: #c5e1a5;
+            --brand-dark: #1b5e20;
+            --brand-accent: #ffcc00;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-primary: #f9fafb;
+            --bg-secondary: #ffffff;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, Arial, sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .topbar {
+            background-color: var(--bg-secondary);
+            padding: 12px 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .coop {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .coop img {
+            height: 42px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .coop span {
+            font-weight: 500;
+            color: var(--brand-dark);
+            font-size: 0.95rem;
+        }
+
+        .navbar {
+            display: flex;
+            gap: 8px;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .navbar a.active {
+            background-color: rgba(197, 225, 165, 0.2);
+            color: var(--brand-dark);
+        }
+
+        /* Sections */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--brand-dark);
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--brand-primary);
+            border-radius: 3px;
+        }
+
+        .section-sub {
+            color: var(--text-secondary);
+            margin-bottom: 50px;
+            text-align: center;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 1.1rem;
+        }
+
+        /* Product Table View */
+        .product-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 30px 0;
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .product-table th, .product-table td {
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .product-table th {
+            background-color: var(--brand-primary);
+            color: white;
+            font-weight: 600;
+            padding: 20px;
+        }
+
+        .product-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Product Box View */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .product-box {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--brand-dark);
+        }
+
+        .product-desc {
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: var(--brand-primary);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        /* FORMULARIO DE COMPRA */
+        .purchase-form {
+            background-color: var(--bg-secondary);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-top: 50px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .product-list {
+            margin: 20px 0;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .product-list-header {
+            background-color: var(--brand-primary);
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+        }
+
+        .product-list-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .product-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-quantity {
+            width: 60px;
+            padding: 5px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .form-submit {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--brand-primary);
+            color: #fff;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .footer p {
+            margin-bottom: 15px;
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .section {
+                padding: 40px 0;
+            }
+            
+            .product-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .purchase-form {
+                padding: 30px 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .coop span {
+                display: none;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title:after {
+                width: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="topbar">
+        <div class="container">
+            <div class="topbar-inner">
+                <div class="coop">
+                    <img src="assets/logocoperativa.jpg" alt="Cooperativa Itatí">
+                    <span>Cooperativa Agropecuaria Colonia Itatí Ltda.</span>
+                </div>
+
+                <nav class="navbar">
+                    <a href="#tabla">Vista Tabla</a>
+                    <a href="#cajas">Vista Cajas</a>
+                    <a href="#comprar">Comprar</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- PRODUCTOS EN TABLA -->
+    <section id="tabla" class="section">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos - Vista Tabla</h2>
+            <p class="section-sub">Descubre nuestra yerba mate y accesorios de la más alta calidad</p>
+            
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Descripción</th>
+                        <th>Precio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Combo Mate + Bombilla Acero</td>
+                        <td>Set completo con mate de cerámica y bombilla de acero inoxidable</td>
+                        <td>$5.000</td>
+                    </tr>
+                    <tr>
+                        <td>Yerba Mate 500g elaborada con palo</td>
+                        <td>Yerba mate tradicional con palo, sabor suave y equilibrado</td>
+                        <td>$1.800</td>
+                    </tr>
+                    <tr>
+                        <td>Termo Soberanía Acero</td>
+                        <td>Termo de acero inoxidable de 1 litro, mantiene la temperatura por horas</td>
+                        <td>$39.900</td>
+                    </tr>
+                    <tr>
+                        <td>Termo Soberanía Plástico</td>
+                        <td>Termo de plástico de alta calidad de 1 litro, práctico y resistente</td>
+                        <td>$15.000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS EN CAJAS -->
+    <section id="cajas" class="section">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos - Vista Cajas</h2>
+            <p class="section-sub">Descubre nuestra yerba mate y accesorios de la más alta calidad</p>
+            
+            <div class="product-grid">
+                <div class="product-box">
+                    <img src="assets/combo-mate.jpg" alt="Combo Mate + Bombilla Acero" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Combo Mate + Bombilla Acero</h3>
+                        <p class="product-desc">Set completo con mate de cerámica y bombilla de acero inoxidable</p>
+                        <div class="product-price">$5.000</div>
+                    </div>
+                </div>
+                
+                <div class="product-box">
+                    <img src="assets/yerba-500g.jpg" alt="Yerba Mate 500g elaborada con palo" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Yerba Mate 500g elaborada con palo</h3>
+                        <p class="product-desc">Yerba mate tradicional con palo, sabor suave y equilibrado</p>
+                        <div class="product-price">$1.800</div>
+                    </div>
+                </div>
+                
+                <div class="product-box">
+                    <img src="assets/termo-acero.jpg" alt="Termo Soberanía Acero" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Termo Soberanía Acero</h3>
+                        <p class="product-desc">Termo de acero inoxidable de 1 litro, mantiene la temperatura por horas</p>
+                        <div class="product-price">$39.900</div>
+                    </div>
+                </div>
+                
+                <div class="product-box">
+                    <img src="assets/termo-plastico.jpg" alt="Termo Soberanía Plástico" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Termo Soberanía Plástico</h3>
+                        <p class="product-desc">Termo de plástico de alta calidad de 1 litro, práctico y resistente</p>
+                        <div class="product-price">$15.000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE COMPRA -->
+    <section id="comprar" class="section">
+        <div class="container">
+            <h2 class="section-title">Completar Compra</h2>
+            <p class="section-sub">Complete sus datos y seleccione los productos que desea adquirir</p>
+            
+            <form class="purchase-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Nombre completo *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="address">Dirección *</label>
+                        <input type="text" id="address" name="address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Teléfono *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="payment">Medio de pago *</label>
+                    <select id="payment" name="payment" required>
+                        <option value="">Seleccione un medio de pago</option>
+                        <option value="transferencia">Transferencia bancaria</option>
+                        <option value="tarjeta">Tarjeta de crédito/débito</option>
+                        <option value="efectivo">Efectivo</option>
+                        <option value="mercado-pago">Mercado Pago</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Productos *</label>
+                    <div class="product-list">
+                        <div class="product-list-header">Seleccione la cantidad de cada producto</div>
+                        
+                        <div class="product-list-item">
+                            <div>
+                                <strong>Combo Mate + Bombilla Acero</strong>
+                                <p>$5.000</p>
+                            </div>
+                            <input type="number" class="product-quantity" name="product-1" min="0" value="0">
+                        </div>
+                        
+                        <div class="product-list-item">
+                            <div>
+                                <strong>Yerba Mate 500g elaborada con palo</strong>
+                                <p>$1.800</p>
+                            </div>
+                            <input type="number" class="product-quantity" name="product-2" min="0" value="0">
+                        </div>
+                        
+                        <div class="product-list-item">
+                            <div>
+                                <strong>Termo Soberanía Acero</strong>
+                                <p>$39.900</p>
+                            </div>
+                            <input type="number" class="product-quantity" name="product-3" min="0" value="0">
+                        </div>
+                        
+                        <div class="product-list-item">
+                            <div>
+                                <strong>Termo Soberanía Plástico</strong>
+                                <p>$15.000</p>
+                            </div>
+                            <input type="number" class="product-quantity" name="product-4" min="0" value="0">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="comments">Comentarios adicionales</label>
+                    <textarea id="comments" name="comments" rows="4"></textarea>
+                </div>
+                
+                <div class="form-submit">
+                    <button type="submit">Realizar Pedido</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>📞 <a href="https://wa.me/543757658938" target="_blank" rel="noopener">+54 9 3757 658938</a></p>
+            <p>✉️ <a href="mailto:yerbamatesoberania@gmail.com">yerbamatesoberania@gmail.com</a></p>
+            <p>© 2023 Yerba Mate Soberanía - Todos los derechos reservados</p>
+        </div>
+    </footer>
+</body>
+</html>
